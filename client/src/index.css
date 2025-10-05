@@ -8,77 +8,88 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    /* Default to dark theme */
+    /* Background: #24292E */
+    --background: 213 12% 16%;
+    /* Primary Text: #C9D1D9 */
+    --foreground: 210 15% 83%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    /* Card/UI Backgrounds: #2D395C */
+    --card: 225 34% 27%;
+    --card-foreground: 210 15% 83%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 225 34% 27%;
+    --popover-foreground: 210 15% 83%;
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
+    /* Link/Accent Blue: #58A6FF */
+    --primary: 212 100% 67%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
+    /* Use card tone for secondary surfaces */
+    --secondary: 225 34% 27%;
+    --secondary-foreground: 210 15% 83%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 215 16% 47%;
+    /* Secondary Text/Gray: #8B949E */
+    --muted: 213 12% 22%;
+    --muted-foreground: 215 12% 58%;
 
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --success: 142 76% 36%;
-    --success-foreground: 0 0% 100%;
-
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 217 91% 60%;
-
-    --radius: 0.5rem;
-
-    --code-bg: 220 13% 95%;
-    --code-foreground: 222 47% 11%;
-  }
-
-  .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-
-    --card: 217 33% 17%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 217 33% 17%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
+    /* Keep accent aligned with link blue */
+    --accent: 212 100% 67%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
 
-    --success: 142 76% 36%;
+    /* Button/Accent Green: #3FB950 */
+    --success: 142 64% 46%;
     --success-foreground: 0 0% 100%;
 
-    --border: 217 33% 24%;
-    --input: 217 33% 24%;
-    --ring: 217 91% 60%;
+    /* Subtle borders/inputs on dark */
+    --border: 219 14% 25%;
+    --input: 219 14% 25%;
+    --ring: 212 100% 67%;
 
-    --code-bg: 217 33% 14%;
-    --code-foreground: 210 40% 98%;
+    --radius: 0.5rem;
+
+    --code-bg: 225 34% 20%;
+    --code-foreground: 210 15% 83%;
+  }
+
+  .dark {
+    /* Mirror :root so toggling still works */
+    --background: 213 12% 16%;
+    --foreground: 210 15% 83%;
+
+    --card: 225 34% 27%;
+    --card-foreground: 210 15% 83%;
+
+    --popover: 225 34% 27%;
+    --popover-foreground: 210 15% 83%;
+
+    --primary: 212 100% 67%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 225 34% 27%;
+    --secondary-foreground: 210 15% 83%;
+
+    --muted: 213 12% 22%;
+    --muted-foreground: 215 12% 58%;
+
+    --accent: 212 100% 67%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 64% 46%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 219 14% 25%;
+    --input: 219 14% 25%;
+    --ring: 212 100% 67%;
+
+    --code-bg: 225 34% 20%;
+    --code-foreground: 210 15% 83%;
   }
 }
 
@@ -89,6 +100,10 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(1200px 600px at -10% -20%, rgba(39,116,174,0.2) 0%, transparent 50%),
+                      linear-gradient(135deg, #0B2B57 0%, #002E5D 40%, #001C36 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
   }
 
   code, pre {

@@ -51,7 +51,7 @@ const RepoConnectCard = ({ onConnect }: RepoConnectCardProps) => {
             onChange={(e) => setRepoUrl(e.target.value)}
             className="flex-1"
           />
-          <Button onClick={handleConnect} disabled={loading}>
+          <Button variant="glow" onClick={handleConnect} disabled={loading}>
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Connect
           </Button>

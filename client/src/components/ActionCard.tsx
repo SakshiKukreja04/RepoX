@@ -21,7 +21,7 @@ const ActionCard = ({ title, description, icon: Icon, onGenerate, loading }: Act
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <Button onClick={onGenerate} disabled={loading} className="w-full">
+        <Button variant="glow" onClick={onGenerate} disabled={loading} className="w-full">
           {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           {loading ? "Generating..." : "Generate"}
         </Button>
